@@ -1,0 +1,7 @@
+.{
+    .name = .edgeedid,
+    .version = "1.0.0",
+    .fingerprint = 0x7b35cffd71024e57,
+    .minimum_zig_version = "0.17.0",
+    .paths = .{ "build.zig", "build.zig.zon", "src" },
+}

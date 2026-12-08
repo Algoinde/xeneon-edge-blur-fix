@@ -1,0 +1,40 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: mlugg/setup-zig@v2
+        with:
+          version: 0.17.0
+
+      - name: Test
+        working-directory: zig
+        run: zig build test
+
+      - name: Build all targets
+        working-directory: zig
+        run: zig build release
+
+      - name: Checksums
+        working-directory: zig/zig-out/release
+        run: sha256sum edgeedid-* > SHA256SUMS.txt
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            zig/zig-out/release/* \
+            edid/xeneon-edge-2560x719.bin \
+            --title "$GITHUB_REF_NAME" \
+            --generate-notes
