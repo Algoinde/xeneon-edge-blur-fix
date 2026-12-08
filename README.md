@@ -130,7 +130,7 @@ Some tools can write a new EDID into the monitor itself. Don't, because this may
 ## How to check if it actually works
 
 1. Open this in a new tab:
-![Checker](/checker.png)
+![Checker](https://github.com/Algoinde/xeneon-edge-blur-fix/blob/master/checker.png?raw=true)
 3. Move browser window to the Xeneon and go full screen (F11)
 
 You should not see any vertical lines or a band through the middle, it should just look ewven and gray-ish.
