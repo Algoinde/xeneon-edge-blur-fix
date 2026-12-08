@@ -38,7 +38,7 @@ Pixel clock 148.30 MHz, which lines up with 60hz exactly.
 
 | File | |
 |---|---|
-| `edgeedid` (Releases) | The patcher for Windows, Linux and macOS. |
+| `edgeedid` [(Releases ->)](https://github.com/Algoinde/xeneon-edge-blur-fix/releases/tag/v1.0.0) | The patcher for Windows, Linux and macOS. |
 | `edid/xeneon-edge-original.bin` | Stock EDID from my panel, just in case. Note: I removed my panel's serial number from it. |
 | `edid/xeneon-edge-2560x719.bin` | Edited EDID from my Edge that you can apply (also no serial). |
 | `zig` folder | Source code for the tool binaries (Zig 0.17.0): `zig build release` makes all four. |
