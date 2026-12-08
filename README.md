@@ -40,7 +40,7 @@ Pixel clock 148.30 MHz, which lines up with 60hz exactly.
 |---|---|
 | `edgeedid` [(Releases ->)](https://github.com/Algoinde/xeneon-edge-blur-fix/releases/tag/v1.0.0) | The patcher for Windows, Linux and macOS. |
 | `edid/xeneon-edge-original.bin` | Stock EDID from my panel, just in case. Note: I removed my panel's serial number from it. |
-| `edid/xeneon-edge-2560x719.bin` | Edited EDID from my Edge that you can apply (also no serial). |
+| `edid/xeneon-edge-2560x719.bin` | Edited EDID from my Edge that you can apply (also no serial). Patching is preferred if you want to use iCUE, because there are reports that iCUE doesn't want to work without a serial in the EDID. |
 | `zig` folder | Source code for the tool binaries (Zig 0.17.0): `zig build release` makes all four. |
 | `edgeedid.py` | My research/test script if you don't want to run the binary, same commands as the exe |
 
@@ -79,17 +79,19 @@ The override will get remembered under the device & port combination. Re-run the
 You can also use existing tools:
 
 **Custom Resolution Utility:** Select the Xeneon Edge, then either use `Import` to load
-`edid/xeneon-edge-2560x719.bin` (or your own patched file), or edit the existing resolution: choose *Manual* timing, enter the values from the table above. After that run `restart64.exe`.
+your own patched file (or the example `edid/xeneon-edge-2560x719.bin` - iCUE may stop working if you go this route because of no serial), or edit the existing resolution: choose *Manual* timing, enter the values from the table above. After that run `restart64.exe`.
 
 **NVIDIA / AMD / Intel custom resolutions:** it didn't work on my Nvidia GPU. You can try.
 
 ### macOS
 
-**BetterDisplay (I tested this):** The EDID override feature (it's a paid Pro feature, but there's a trial) allows you to import a `.bin` file. At the very bottom of the settings window for the screen, there's an EDID section. In there, import `edid/xeneon-edge-2560x719.bin`, then click `Apply EDID`. `system_profiler SPDisplaysDataType | grep -A3 -i xeneon` after that should show 2560 x 719.
-
 `./edgeedid-macos-arm64 patch -o edge-fixed.bin` can produce a file on macOS too. If that fails, export the EDID from BetterDisplay and pass it to `--from`.
 
-(you may need to `xattr -d com.apple.quarantine edgeedid-macos-arm64` on macos first)
+(you may need to `xattr -d com.apple.quarantine edgeedid-macos-arm64` in the terminal first for the tool to work)
+
+**BetterDisplay (I tested this):** The EDID override feature (it's a paid Pro feature, but there's a trial) allows you to import a `.bin` file. At the very bottom of the settings window for the screen, there's an EDID section. In there, import your patched file, then click `Apply EDID`. `system_profiler SPDisplaysDataType | grep -A3 -i xeneon` after that should show 2560 x 719.
+
+You can also import `edid/xeneon-edge-2560x719.bin`, as it doesn't matter if iCUE works or not, you're on macOS anyway.
 
 **SwitchResX:** I know it supports custom timings, so you can enter the table values. I have not tested this.
 
