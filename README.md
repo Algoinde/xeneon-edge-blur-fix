@@ -4,9 +4,9 @@ Some batches of Corsair XENEON EDGE (14.5" 2560×720 touch panel) are (most like
 
 This script in this repo fixes it by providing a corrected EDID to the system, so it sends the monitor the needed signal timings for the scaler to map it 1:1 to the panel. The result is perfectly sharp, at a loss of a single pixel of vertical resolution.
 
-!> Not affiliated with or endorsed by Corsair. Tested only on mine (firmware 0501V_RC21) on Windows 11 and macOS.
+> !  Not affiliated with or endorsed by Corsair. Tested only on mine (firmware 0501V_RC21) on Windows 11 and macOS.
 
-!> If yours behaves differently, please open an issue with the output of `edgeedid info`.
+> ! If yours behaves differently, please open an issue with the output of `edgeedid info`.
 
 ## What (I think) is actually wrong with it
 
