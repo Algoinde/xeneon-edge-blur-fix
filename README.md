@@ -1,5 +1,7 @@
 # XENEON EDGE sharpness fix (EDID timing patch)
 
+<img width="1280" height="960" alt="image_c393795edef8ed99" src="https://github.com/user-attachments/assets/255b9b0c-61f5-43d5-b3d5-b6a3f732f50f" />
+
 Some batches of Corsair XENEON EDGE (14.5" 2560×720 touch panel) are (most likely) 2560x719, but do not advertise themselves as such. As a result, they're horribly blurry. Firmware updates, trying other cables, HDMI instead of DisplayPort cable that goes with it, USB-C and trying various OSD settings make no change.
 
 This script in this repo fixes it by providing a corrected EDID to the system, so it sends the monitor the needed signal timings for the scaler to map it 1:1 to the panel. The result is perfectly sharp, at a loss of a single pixel of vertical resolution.
@@ -129,7 +131,7 @@ Some tools can write a new EDID into the monitor itself. Don't, because this may
 
 ## How to check if it actually works
 
-1. Open this in a new tab:
+1. Open this in a new tab, at 100% zoom:
 ![Checker](https://github.com/Algoinde/xeneon-edge-blur-fix/blob/master/checker.png?raw=true)
 3. Move browser window to the Xeneon and go full screen (F11)
 
