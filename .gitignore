@@ -1,6 +1,4 @@
 __pycache__/
-*.png
-!patterns/*.png
 *.bin
 !edid/*.bin
 zig/zig-out/
