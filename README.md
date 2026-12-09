@@ -38,7 +38,7 @@ Pixel clock 148.30 MHz, which lines up with 60hz exactly.
 
 | File | |
 |---|---|
-| `edgeedid` - [Releases ->](https://github.com/Algoinde/xeneon-edge-blur-fix/releases/tag/v1.0.0) | The patcher for Windows, Linux and macOS. |
+| `edgeedid` - [Releases ->](https://github.com/Algoinde/xeneon-edge-blur-fix/releases) | The patcher for Windows, Linux and macOS. |
 | `edgetouch` - [Releases ->](https://github.com/Algoinde/xeneon-edge-blur-fix/releases) | A small Windows tray tool that returns your pointer after touching the Edge, see [Bonus](#bonus-edgetouch-windows). |
 | `edid/xeneon-edge-original.bin` | Stock EDID from my panel, just in case. Note: I removed my panel's serial number from it. |
 | `edid/xeneon-edge-2560x719.bin` | Edited EDID from my Edge that you can apply (also no serial). Patching is preferred if you want to use iCUE, because there are reports that iCUE doesn't want to work without a serial in the EDID. |
