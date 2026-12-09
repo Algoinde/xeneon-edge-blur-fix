@@ -38,10 +38,11 @@ Pixel clock 148.30 MHz, which lines up with 60hz exactly.
 
 | File | |
 |---|---|
-| `edgeedid` [(Releases ->)](https://github.com/Algoinde/xeneon-edge-blur-fix/releases/tag/v1.0.0) | The patcher for Windows, Linux and macOS. |
+| `edgeedid` - [Releases ->](https://github.com/Algoinde/xeneon-edge-blur-fix/releases/tag/v1.0.0) | The patcher for Windows, Linux and macOS. |
+| `edgetouch` - [Releases ->](https://github.com/Algoinde/xeneon-edge-blur-fix/releases) | A small Windows tray tool that returns your pointer after touching the Edge, see [Bonus](#bonus-edgetouch-windows). |
 | `edid/xeneon-edge-original.bin` | Stock EDID from my panel, just in case. Note: I removed my panel's serial number from it. |
 | `edid/xeneon-edge-2560x719.bin` | Edited EDID from my Edge that you can apply (also no serial). Patching is preferred if you want to use iCUE, because there are reports that iCUE doesn't want to work without a serial in the EDID. |
-| `zig` folder | Source code for the tool binaries (Zig 0.17.0): `zig build release` makes all four. |
+| `zig` folder | Source code for the tool binaries (Zig 0.17.0): `zig build release` to build all of them. |
 | `edgeedid.py` | My research/test script if you don't want to run the binary, same commands as the exe |
 
 The patcher only targets EDID with the preferred timing of the known stock one. If yours is different (a different firmware?), it'll complain so you don't accidentally override something else. `--force` patches anyway if you want to try. It can't actually brick the panel itself, it only changes the override in your system. Patcher is preferred, because it'll patch what your panel provided, my unit could be different in some ways.
@@ -142,5 +143,19 @@ You should not see any vertical lines or a band through the middle, it should ju
 ## Related
 
 - **Touch input goes to the wrong screen on Windows:** Win+R, `MultiDigiMon.exe -touch`, press Enter until the text goes to Edge, then touch it there.
-- **The EDGE has no buttons**, but its on-screen menu can be popped over USB: see
+- **Make sure to also run ClearType** on it for crisper fonts (Win -> search Adjust ClearType text).
+- **The EDGE has no buttons**, but its on-screen internal display menu can be popped over USB: see
   [lunetics/corsair-xeneon-edge-ctl](https://github.com/lunetics/corsair-xeneon-edge-ctl).
+
+# Bonus: edgetouch (Windows)
+
+Touching the Edge will move your mouse pointer to it (Windows only has one pointer sadly). `edgetouch-windows-x64.exe` in [Releases](https://github.com/Algoinde/xeneon-edge-blur-fix/releases) is a small utility to fix that. Once you un-touch, the cursor will go back to where it was before the touch.
+
+It goes into tray once you launch it, you can right-click it there to configure.
+
+| | Hotkey | |
+|---|---|---|
+| Turn on/off cursor return | Ctrl+Shift+Alt+R | Returns mouse to where it was |
+| Turn on/off focus return | Ctrl+Shift+Alt+F | This will also return the *focus* to the previous app. To actually stay in the touched app with this enabled (for example you need to tap into a text field to type), tap and hold for ~200ms which will override it and keep focus in what you touched. Scroll/drag will still re-focus. |
+
+It only registers against the Edge's touchscreen (USB VID 27C0), feel free to recompile if you need to run it on another similar screen. This utility is windows-only. `edgetouch.exe --log` will show the log if that's ever needed.
